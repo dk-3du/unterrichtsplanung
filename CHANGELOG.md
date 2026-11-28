@@ -16,6 +16,65 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.4 (100)] - 2026-11-28
+
+Härtungen rund um die Verschlüsselung nach der externen Review von 2.9.2: Die App bemerkt, wenn eine unverschlüsselte
+Datei an die Stelle der verschlüsselten Planung tritt, und eine neue Planung lässt sich auch beginnen, wenn die alte
+gesperrt ist oder aus einer neueren Fassung stammt. Die Daten bleiben in Fassung 2.
+
+### Added
+
+- **Neue Planung ohne Entsperren:** Ist die Planung verschlüsselt, bietet der Startbildschirm neben dem Entsperren „Neue
+  Planung …“. Nach einer Rückfrage wandern alle Dateien der Ablage, wie sie sind, in einen Unterordner „versiegelt-…“
+  im Ordner der Ablage; gelöscht wird nichts. Mit ihrer Passphrase oder ihrem Wiederherstellungsschlüssel lässt sich
+  die alte Planung später über „Öffnen …“ übernehmen — ist schon eine neue Planung angelegt, nach dem Einschalten der
+  Verschlüsselung. Lernende und Sitzpläne bleiben dabei im Unterordner; die neue Planung beginnt ohne sie und
+  unverschlüsselt. Ist die alte Planung übernommen, bevor eine neue angelegt war, holt „Ablage → Lernende einlesen …“
+  die Lernenden aus dem Unterordner zurück; die Sitzpläne bleiben dort. Die Sicherungskopie ist nach dem Neubeginn aus,
+  auch nach einer späteren Übernahme; Rückfrage und Meldung sagen es, und unter „Einstellungen“ lässt sie sich neu
+  einrichten.
+- **Planung aus einer neueren Fassung der App:** Der Startbildschirm sagt es und bietet „Neue Planung …“; die Dateien
+  gehen dann in einen Unterordner „neuere-fassung-…“. Wird die neuere Fassung wieder installiert, findet sie die neue
+  Planung vor.
+- **Übersicht der Verschlüsselung:** Ein Abschnitt „Unverschlüsselt im Ordner der Ablage“ nennt Dateien, die die App
+  wegen ihrer ungeklärten Herkunft nicht versiegelt, und wie sie sich im Finder löschen lassen.
+
+### Changed
+
+- **Unverschlüsselte Planung an der Stelle der verschlüsselten:** Hat die App die Ablage zuletzt selbst verschlüsselt
+  geschrieben und liegt dort jetzt eine Planung im Klartext, lädt sie diese nicht still. Nach dem Entsperren lädt sie
+  die verschlüsselte Fassung davor und legt die Datei als Rettungskopie daneben; wurde die Datei bewusst ersetzt, lässt
+  sie sich über „Öffnen …“ übernehmen.
+- **Dateien ungeklärter Herkunft** im Ordner der Ablage, etwa eine unverschlüsselte Rettungskopie, versiegelt die App
+  nicht mehr nachträglich mit dem eigenen Schlüssel. Eine verschlüsselte Datei, die keine Planung enthält, lädt sie
+  nicht als Planung.
+- **Weblinks:** Ein Anker mit einem zweiten „#“ und kombinierende Zeichen in einer Adresse ergeben in der App dieselbe
+  Adresse wie in der Web App und im Browser; Leerzeichen am Ende fallen weg. Ein Rechnername wie „S.12“ oder „Kap.3“,
+  der auf eine Zahl endet, gilt wie schon in der Web App nicht mehr als Link; IPv4-Adressen nimmt die App nur in der
+  gewöhnlichen Schreibweise an (vier Zahlen von 0 bis 255, ohne führende Null). Ein so gespeicherter Link fällt beim
+  Öffnen der Planung weg und wird gezählt.
+- **IServ-Import** mit vielen Lerngruppen rechnet schneller; das Ergebnis bleibt gleich.
+
+### Fixed
+
+- **Klartext in einer verschlüsselten Ablage:** Die App liest ihn nicht mehr als Teil der Ablage, sondern behandelt die
+  Datei als beschädigt.
+- **Unlesbarer oder zu großer Stand:** Lässt er sich nicht beiseitelegen, bleibt die Ablage gesperrt, statt dass die
+  App „beiseitegelegt“ meldet.
+- **Termine und die Grenze der Anliegen** zählen nur die Jahresdatei der geöffneten Planung.
+- **Ein bloßes Zeilenende** zählt beim Öffnen nicht mehr als abgewiesener Link.
+
+### Security
+
+- **Bewusst hingenommen,** je ohne Verlust und ohne dass etwas lesbar wird:
+  Beim Ändern der Passphrase kann eine laufende Sicherung in einem Fenster von Millisekunden schon die neue Hülle
+  schreiben. Beim Entsperren mit Touch ID kann „Abbrechen“ zu spät kommen, wenn dieselbe Person eben freigegeben hat.
+  Wird in der Sekunde nach einem abgebrochenen Entsperren eine zweite verschlüsselte Datei geöffnet, wirkt erst der
+  zweite Klick auf „Entsperren“ — trägt sie eine Wicklung für Touch ID, vermutlich erst ein Neustart der App.
+- **Die Warnung vor einer unverschlüsselten Planung** setzt voraus, dass diese Fassung die Ablage schon einmal
+  verschlüsselt gesichert hat und die Fassung davor versiegelt ist; sie schützt vor einem Versehen, nicht vor jemandem,
+  der den Mac schon in der Hand hat.
+
 ## [2.9.3 (99)] - 2026-11-28
 
 Behebungen nach einer externen Review von 2.9.2: „Als JSON sichern …“ leert „Widerrufen“ nicht mehr, eine eingerichtete
