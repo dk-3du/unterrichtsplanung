@@ -16,6 +16,59 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.3 (99)] - 2026-11-28
+
+Behebungen nach einer externen Review von 2.9.2: „Als JSON sichern …“ leert „Widerrufen“ nicht mehr, eine eingerichtete
+Planung wird nicht mehr ohne Rückfrage ersetzt, und das Löschen mehrerer Vorhaben sagt, wie viele Termine mitgehen. Dazu
+Härtungen gegen fremde oder veränderte Dateien in App und Web App. Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **Sitzplan drucken bei eingeschalteter Verschlüsselung:** Nur ein Auftrag an einen Drucker bekommt die Seite. „Als PDF
+  sichern“ oder „In Vorschau öffnen“ im Druckdialog weist die App ab und verweist auf „Als PDF sichern …“; dort ist der
+  Kennwortschutz vorgewählt — wie bei der Rückmeldungsliste. Ohne Verschlüsselung wie bisher.
+- **Weblinks:** Eine Adresse mit Nutzernamen vor dem Rechnernamen (`https://name@…`) wird in App und Web App abgewiesen.
+  Die App sagt es: Beim Ablegen beginnt die Meldung mit „Nur gültige http- und https-Adressen ohne Nutzernamen — …“,
+  und im Vorhaben-Blatt unter „Links“ nennt die Erläuterung die Regel. Ein schon gespeicherter Link dieser Art fällt
+  beim Öffnen weg; die Meldung „Übergangen: …“ zählt ihn. Verweise in den Notizen eines Updates öffnet die App nur
+  noch, wenn sie ins eigene Repository oder zur Web App führen; andere stehen als Text da.
+- **„Zum Download“:** Die App öffnet nur Release-Seiten des eigenen Repositorys auf github.com. Nennt die Antwort eine
+  andere Adresse, öffnet die App die Liste der Releases; der Knopf bleibt dann wählbar.
+- **IServ-Import:** Die Zahlen der Bilanz stehen ab 1 000 mit Tausenderabstand, wie in den Gründen; eine übergangene
+  Zeile heißt „1 Zeile“.
+- **Web App:** Die Sicherheitsrichtlinie lässt keine eingebetteten Bilder (`data:`) mehr zu; das Manifest beschreibt die
+  Web App, wie sie ist.
+
+### Fixed
+
+- **„Als JSON sichern …“ (⌘S)** leert „Widerrufen“ nicht mehr, und ein laufender Abruf der Statusdatei bleibt gültig.
+- **Öffnen einer Planung:** Die App fragt jetzt auch, bevor sie eine geöffnete Planung ohne Vorhaben, aber mit Klassen,
+  Ferien oder Sperrzeiten ersetzt. Ist dabei ein Blatt offen, öffnet die App die neue Datei nicht und sagt es.
+- **Mehrere Vorhaben löschen:** Die Rückfrage sagt, wie viele Termine in der Lernendenverwaltung mitgehen.
+- **IServ-Import mit vielen gleichen Namen** (etwa bei falsch gewählter Spalte): Ein Grund nennt höchstens sechs Zeilen
+  und entsteht je Name nur einmal, statt für jede Zeile alle übrigen aufzuzählen.
+- **Web App, ⌘S oder Diskette direkt nach dem Tippen:** Was in der letzten halben Sekunde im Kommentar getippt wurde,
+  kommt mit in die Statusdatei. Ohne Sichern-Dialog (Safari) bittet die Web App bei verschlüsselter Planung dann, noch
+  einmal auf die Diskette zu tippen.
+- **Web App, lange Leerräume in Texten** werden nicht mehr quadratisch langsam gelesen.
+- **Web App, Stand aus einer neueren Fassung:** Ein verschlüsselter Stand einer neueren Web App auf dem Gerät bleibt
+  unangetastet.
+- **Web App, Passphrase-Blatt:** Wird es während der Prüfung geschlossen, trifft das späte Ergebnis nicht mehr das Blatt
+  der nächsten Datei.
+- **Weblinks mit „%20“ und Leerzeichen:** Die App macht daraus nicht mehr „%2520“.
+
+### Security
+
+- **Verschlüsselung aufheben:** Die Rettungskopien der Lernendendaten werden dabei nicht mehr im Arbeitsspeicher
+  entsiegelt.
+- **Termine gelöschter Vorhaben** bleiben nach einem Wechsel der Planung nicht mehr bis zum Beenden im Arbeitsspeicher.
+- **Planungsdateien:** `statusGeaendert` gilt nur als Zeitstempel, sonst wird er verworfen; Materialpfade höchstens
+  1 024 Zeichen — in App und Web App gleich, und beim Öffnen in der Meldung „Übergangen: …“ gezählt. Steuerzeichen im
+  Pfad bleiben, damit er die Datei trifft.
+- **Prüfstand:** Die Quellen für Updates und Materialliste lassen sich nur noch im Prüfstand umlenken.
+- **Prüfwerkzeuge:** `katalog_pruefen.py` gibt eine Vorlage, deren Prüfsumme nicht passt, nicht mehr an `jsc`;
+  `sitzung_pruefen.py` hängt nicht mehr davon ab, wann der Browser beim Schließen eines Blatts das blur meldet.
+
 ## [2.9.2 (98)] - 2026-11-20
 
 Behebungen nach einer externen Review von 2.9.1: Nach „Passphrase ändern“ fragt die Web App bei der neuen Kopie nach
