@@ -16,6 +16,50 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.5 (101)] - 2026-11-29
+
+Behebungen nach einer externen Review von 2.9.4: Der Start rettet nach einer unlesbaren Autosicherung auch die
+verschlüsselte Fassung davor und lässt Sitzpläne und Lernende dabei unberührt; dazu kleine Härtungen in App und Web App.
+Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **IServ-Import** mit sehr vielen Lerngruppen und Lernenden rechnet schneller; das Ergebnis bleibt gleich.
+
+### Fixed
+
+- **Unlesbare oder zu große Autosicherung in einer verschlüsselten Ablage:** Ist die Fassung davor verschlüsselt, bietet
+  der Start das Entsperren an und lädt danach diese Fassung. Die unlesbare Autosicherung bleibt liegen, bis das Entsperren
+  gelungen ist — wird es abgebrochen, fragt der nächste Start wieder. Bis eine Planung angelegt oder geöffnet ist, bleiben Sitzpläne und
+  Lernende unberührt — bisher legte der Start verschlüsselte Sitzpläne schon hier als fremd beiseite.
+- **Fassung davor:** Eine verschlüsselte Datei, die keine Planung enthält, lädt die App auch an der Stelle der Fassung
+  davor nicht als Planung.
+- **Meldungen beim Start ohne rettbaren Stand:** Liegt an der Stelle der Autosicherung eine verschlüsselte Datei ohne
+  Planung, sagt es ein kurzer Satz am Blatt „Neue Planungsdatei“. Die Bitte, über „Export“ zu sichern, entfällt dort —
+  es gibt noch keine Planung.
+- **Abgebrochener Wechsel des Schutzes:** Legt der nächste Start ihn beiseite, folgt die Warnung vor einer
+  unverschlüsselten Planung wieder der Ablage.
+- **Rettungskopien:** Zwei aus derselben Sekunde ersetzen einander nicht mehr; die zweite heißt „…-2“.
+- **Öffnen:** Auch eine noch leere Planung wird nicht hinter einem offenen Blatt ersetzt; nach dem Blatt sagt die App,
+  dass die Datei erneut zu öffnen ist.
+- **Web App:** Ein zweiter Tipp auf die Diskette, während das Teilen-Blatt steht, lädt nicht mehr zusätzlich herunter und
+  quittiert den Stand nicht; ein Hinweis sagt, dass das Blatt noch offen ist. Ein weiterer Tipp danach lädt die Datei
+  herunter, für den Fall, dass ein Teilen nie zu Ende kommt; als gesichert gilt der Stand erst, wenn ein Teilen gelingt.
+  Ein geschlossenes Passphrase-Blatt öffnet die Datei auch dann nicht, wenn die Passphrase im selben Augenblick fertig
+  geprüft ist; während der Prüfung lässt sich der Weg nicht mehr umschalten.
+- **Web App, Seite verlassen:** Wer den Tab schließt, neu lädt oder die Seite in den Hintergrund legt, während das
+  Kommentarfeld noch den Fokus hat, verliert das zuletzt Getippte nicht mehr ohne Weiteres: Unverschlüsselt liegt es
+  sofort im Speicher des Browsers, verschlüsselt, sobald das Versiegeln durchkommt — solange der Browser die Seite dafür
+  noch rechnen lässt. Bisher fehlte, was seit der letzten kurzen Tipp-Pause dazukam.
+
+### Security
+
+- **„Zum Download“ und Verweise in den Notizen eines Release:** Ein „..“ vor einem kombinierenden Zeichen führt nicht mehr
+  aus der erlaubten Seite heraus.
+- **Unsichtbare Steuer- und Richtungszeichen** stehen nicht mehr in Titel und Notizen eines Release, in den angezeigten
+  Pfaden und Dateinamen von Materialien und Freigaben und in der Übersicht unverschlüsselter Dateien; gespeichert bleibt
+  der Pfad, wie er ist.
+
 ## [2.9.4 (100)] - 2026-11-28
 
 Härtungen rund um die Verschlüsselung nach der externen Review von 2.9.2: Die App bemerkt, wenn eine unverschlüsselte
