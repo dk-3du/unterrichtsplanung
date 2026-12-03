@@ -16,6 +16,64 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.6 (102)] - 2026-12-03
+
+Behebungen nach einer externen Review von 2.9.5: Solange keine Planung offen ist, lässt die App Sitzpläne, Lernende und
+gemerkte Ordner unberührt; wer dann die eigene verschlüsselte Planung öffnet, findet alle drei wieder vor, soweit sie
+zum Schlüssel der Planung passen. Darunter ist ein Fehler, durch den in 2.9.5 die Daten der Lernenden verloren gehen
+konnten. Dazu zwei kleine Härtungen. Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **Sitzpläne im Klartext neben einer verschlüsselten Planung:** Öffnet jemand über „Öffnen …“ eine verschlüsselte
+  Planung in einer Ablage ohne Planung, übernimmt die App unverschlüsselte Sitzpläne nicht mehr still. Die App fragt, ob
+  die Sitzpläne versiegelt oder beiseitegelegt werden. Bis zur Antwort lässt sich kein Sitzplan anlegen oder öffnen; das
+  gilt jetzt auch für dieselbe Rückfrage nach dem Entsperren.
+- **Rettungskopien im Klartext:** Öffnet jemand eine verschlüsselte Planung in einer Ablage ohne Planung und liegen
+  dort unverschlüsselte Rettungskopien, fragt die App danach einmal, ob sie versiegelt werden oder liegen bleiben.
+  Bisher versiegelte die Übernahme sie ohne Rückfrage.
+- **Übersicht der Verschlüsselung:** Der Abschnitt „Unverschlüsselt im Ordner der Ablage“ nennt auch beschädigte
+  Dateien, die unverschlüsselt daliegen. Sein mittlerer Satz lautet jetzt: „Die App versiegelt sie nicht von sich aus.“
+- **Blatt „Zugriff auf die eigenen Ordner“:** Untertitel und erster Satz nennen kein Update mehr als Anlass — das Blatt
+  kann auch erscheinen, nachdem eine verschlüsselte Planung geöffnet wurde. Der Untertitel lautet jetzt „Einmal wählen —
+  die App merkt sich die Wahl“.
+
+### Fixed
+
+- **Lernende nach dem Öffnen der eigenen verschlüsselten Planung (Datenverlust in 2.9.5):** In 2.9.5 konnte Folgendes
+  geschehen: Die App lief ohne Planung, etwa weil die Planungsdatei fehlte oder unlesbar war. Dann öffnete jemand die
+  eigene verschlüsselte Kopie. Das Blatt „Lernende“ begann leer, obwohl die Jahresdatei unversehrt im Ordner lag. Wer
+  dort eine Person eintrug und übernahm, überschrieb die Jahresdatei. Wer in derselben Sitzung die Passphrase änderte,
+  verlor sie ganz, ohne Kopie und ohne Meldung. 2.9.6 liest die Jahresdatei gleich nach dem Öffnen; die Lernenden sind
+  sofort da, und die Datei bleibt liegen. Ließ sich der Ordner beim Öffnen nicht beschreiben, sind die Lernenden erst
+  nach einem Neustart da.
+- **Sitzpläne und gemerkte Ordner in derselben Lage:** Ein Start ohne Planung legte verschlüsselte Sitzpläne als fremd
+  beiseite, und die Meldung riet, sie neu anzulegen. Nach dem Öffnen der eigenen Kopie fehlten die Sitzpläne, und die
+  App fragte für jeden Ordner neu nach dem Zugriff. Jetzt benennt ein Start ohne Planung keine dieser Dateien um und
+  überschreibt keine; nach dem Öffnen sind Sitzpläne und gemerkte Ordner da, in derselben Sitzung und nach einem
+  Neustart.
+- **„Öffnen …“ nach einem Start mit unlesbarer Planungsdatei:** Hatte der Start die unlesbare Datei beiseitegelegt,
+  lehnte die App in derselben Sitzung die eigene verschlüsselte Kopie ab („… die Sitzpläne sind noch nicht
+  entsperrt“); erst nach einem Neustart ging es. Jetzt öffnet sie die Kopie sofort.
+- **Gemerkte Ordner:** Das Öffnen einer verschlüsselten Planung und „Neue Planung“ mit Verschlüsselung überschrieben
+  die liegende Datei der gemerkten Ordner mit einer leeren. Jetzt übernimmt die App sie, wenn sie zum Schlüssel passt.
+  Passt sie nicht oder ist sie beschädigt, bleibt sie als Kopie „lesezeichen-fremd-…“ oder „lesezeichen-beschaedigt-…“
+  neben der Planung, und die App meldet es. Ebenso bleiben Sitzpläne, die Jahresdatei und das Archiv der Lernenden als
+  Kopie liegen, wenn sie nicht zum Schlüssel einer geöffneten Planung passen.
+- **„Neue Planung“, während keine Planung offen ist:** Die App entfernte dabei unverschlüsselte Sitzpläne aus dem
+  Ordner, ohne Kopie und ohne Meldung. Jetzt legt sie die Datei als Kopie „sitzplaene-verwaist-…“ neben die Planung
+  und meldet es.
+
+### Security
+
+- **„Zum Download“ und Verweise in den Notizen eines Release:** Ein Gegenschrägstrich im Pfad — auch als „%5C“ — und ein
+  „.“ als eigenes Segment führen nicht mehr auf die Seite.
+- **Unsichtbare Steuer- und Richtungszeichen** stehen an weiteren Stellen nicht mehr in der Anzeige: in den Meldungen
+  und der Rückfrage zum Ordnerzugriff, im Hinweis zum dauerhaften Zugriff auf ein Material, in den zwei Hilfen an
+  einem Material der Kachel („Im Finder zeigen“, „Datei öffnen“), im Text des Auswahldialogs zum Blatt „Zugriff auf
+  die eigenen Ordner“ und in der Warnung dieses Blatts zu einem unpassenden Ordner sowie in zwei Meldungen zu
+  Rettungskopien und gemerkten Ordnern. Der gespeicherte Pfad bleibt, wie er ist.
+
 ## [2.9.5 (101)] - 2026-11-29
 
 Behebungen nach einer externen Review von 2.9.4: Der Start rettet nach einer unlesbaren Autosicherung auch die
