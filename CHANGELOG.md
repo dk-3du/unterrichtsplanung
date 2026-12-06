@@ -16,6 +16,94 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.7 (103)] - 2026-12-06
+
+Die Wortlaute von App und Web App in natürlichem Deutsch (Satzstellung, Kongruenz, Zahlformen, Anrede, Satzbau);
+Grundlage ist eine Liste von 444 Funden. Dazu kommen deutsche Gründe statt englischer Systemtexte und einige Meldungen,
+die jetzt den Fall nennen, der wirklich eingetreten ist. Eine neue Funktion kommt nicht dazu; die Daten bleiben in
+Fassung 2.
+
+### Changed
+
+- **Satzbau:** Meldungen, Hilfen und Blätter setzen an den geänderten Stellen der Befundliste das Subjekt vor das
+  Objekt; lange Reihen aus Gedankenstrich, Semikolon und Doppelpunkt sind dort in Sätze geteilt. Gründe folgen festen
+  Regeln: Ein kurzer Grund steht in Klammern, ein ganzer Satz folgt einem Doppelpunkt. Trägt der Grund selbst einen
+  Doppelpunkt, folgt er dem Vorgang als eigener Satz; so trägt ein Satz höchstens einen Doppelpunkt (bis auf die Liste
+  der Rettungskopien, die sich nicht versiegeln ließen).
+- **Zahlformen:** Bei genau einer Sache steht die Einzahl, etwa „+ 1 weiterer Link“ an der Kachel — in App und Web App.
+- **Anrede:** App und Web App sprechen niemanden mit „du“ an; die Web App sagt etwa „Bitte … öffnen“ statt „Öffne …“.
+  Gibt eine Meldung einen Text von macOS wieder, steht er unverändert da, auch wenn er duzt.
+- **Begriffe:** Meldungen nennen keine inneren Begriffe mehr. Statt „Marke“ heißt es „Übergangsdatei“, statt
+  „Generation“ „neuer Stand“, statt „Zwilling“ „vorbereitete Fassung“.
+- **Verschlüsselung:** Meldungen sagen „mit einem Schlüssel versiegelt“ statt „unter einem Schlüssel“. Nach dem
+  Erneuern des Schlüssels und nach dem Ändern der Passphrase sagt die Meldung je Vorgang, was jetzt gilt.
+- **VoiceOver** sagt eine Warnung als „Warnung. ‹Meldung›“ an.
+- **Materialien von 3ducation.org:** Nennt ein Fehler in der Materialliste seinen Ort, steht in der Zeile unter der
+  Meldung jetzt „Einzelheit in Zeile …, Spalte …: …“ (bisher „Einzelheit: Zeile …, Spalte …: …“).
+- **Beipackzettel des Abbilds** und **Web App:** Auch dort folgen die Wortlaute denselben Regeln. Sätze, die App und
+  Web App gleich führen, ändern sich in beiden zugleich.
+
+### Fixed
+
+- **Englische Systemtexte:** Lässt sich eine Datei nicht öffnen oder scheitert der Übergang zu einem neuen Stand am
+  System (etwa beim Einschalten oder Aufheben der Verschlüsselung oder beim Schuljahreswechsel), nennt die Meldung einen
+  deutschen Grund wie „keine Berechtigung“, „nicht erlaubt“ oder „Fehler der Platte“. Bisher stand dort etwa
+  „Permission denied“.
+- **Unlesbarer Ordner der Ablage:** Lässt sich der Ordner der Ablage beim Start nicht lesen, meldet die App genau das,
+  mit dem Grund (etwa „keine Berechtigung“), und lädt, schreibt und ändert nichts. Bisher meldete sie einen
+  unterbrochenen Übergang und bot „Ablage → Unterbrochenen Übergang beiseitelegen …“ an, obwohl es nichts
+  beiseitezulegen gab.
+- **„Lernende einlesen …“:** Ist die Lernendenverwaltung versiegelt oder gesperrt, nennt eine Warnung deren Grund.
+  Bisher forderte ein Hinweis auch bei eingeschalteter Verschlüsselung dazu auf, sie einzuschalten.
+- **Gesperrte Sitzpläne und gemerkte Ordner beim Einschalten und Aufheben der Verschlüsselung:** Die Meldung nennt den
+  Weg, den die App dann wirklich nimmt. Sind beim Einschalten die Sitzpläne gesperrt, kündigt die Meldung an, dass die
+  App beim Start fragt (versiegeln oder beiseitelegen), sobald sich die Sitzpläne lesen lassen. Bisher versprach die
+  Meldung, die Sitzpläne beim nächsten Start zu versiegeln.
+- **Sperre aus einer neueren Fassung:** Stammen Sitzpläne, Lernende oder gemerkte Ordner aus einer neueren Fassung der
+  App, verspricht die Meldung nicht mehr, ein Neustart lese sie erneut.
+- **Gesperrte gemerkte Ordner:** Lässt sich der Behälter der Lesezeichen nicht lesen, nennen Meldung, Blatt
+  „Verschlüsselung“, Einstellungen und der Hinweis beim Merken eines Orts oder Öffnen eines Materials beide Wege eines
+  späteren Starts: Die App liest den Behälter oder legt ihn beiseite. Bisher versprachen sie, der nächste Start lese
+  ihn; das stimmte nicht, wenn sich keine Rettungskopie anlegen ließ. Dazu nennen sie das Aufheben der
+  Verschlüsselung: Danach lassen sich Ordner wieder wählen, aber die App kennt die gemerkten Ordner nicht mehr. Lässt
+  sich wegen der Sperre kein Zielordner merken, nennt die Meldung beide Wege eines späteren Starts statt „Bitte die
+  App neu starten.“
+- **Gesperrte Sitzpläne und Lernende:** Lassen sich die Sitzpläne nicht lesen, nennen die Meldung und der Hinweis an
+  einem Sitzplan beide Wege eines späteren Starts, das Lesen und das Beiseitelegen. Bisher hieß es „Bis der nächste
+  Start sie liest, lässt sich kein Sitzplan öffnen.“ und „… — die App liest sie beim nächsten Start erneut.“ Der
+  Hinweis der Lernendenverwaltung nennt dieselben Wege.
+- **Abgewiesene Übergänge bei gesperrten Daten:** Weist die App das Ändern der Passphrase oder das Erneuern des
+  Schlüssels ab, weil Sitzpläne, Lernende oder gemerkte Ordner gesperrt sind, sagt die Meldung, wann es wieder geht:
+  sobald ein späterer Start die Datei gelesen oder beiseitegelegt hat. Die Meldung sagt dasselbe, wenn die App das
+  Aufheben der Verschlüsselung bei gesperrten Sitzplänen oder Lernenden abweist. Bisher hieß es „… — nach einem
+  Neustart erneut versuchen“. Stammt die Datei aus einer neueren Fassung, rät die Meldung weiter nur, die App zu
+  aktualisieren.
+- **Daten aus einer neueren Fassung, die die App als Kopie beiseitelegt:** Legt die App beim Einschalten der
+  Verschlüsselung oder beim Öffnen einer verschlüsselten Planung in einer Ablage ohne Planung gemerkte Ordner oder
+  Sitzpläne aus einer neueren Fassung als Kopie neben die Planung, nennt die Meldung die Kopie und als Grund die
+  neuere Fassung. Bisher sagte sie zugleich, die Datei bleibe unangetastet.
+- **Dateien neben der Ablage, die sich nicht versiegeln ließen:** Nennt die Meldung nach einem Übergang solche
+  Dateien, rät sie, im Ordner der Ablage nachzusehen. Bisher sagte sie, die App hole die Nebendateien beim nächsten
+  Start nach. Die App holt aber eine Kopie aus einer neueren Fassung oder mit einem anderen Schlüssel auch bei einem
+  späteren Start nicht nach. Diese Meldung und die Meldung beim Start sagen bei einer Datei aus einer neueren Fassung
+  statt des Rats, dass diese Fassung der App die Datei nicht lesen kann und unverändert liegen lässt.
+- **Satzbau an vier Stellen:** Nach dem Bereinigen der Lernendendaten steht der Satz zum Original („Das Original liegt
+  als …“ oder „Das Original ließ sich nicht bewahren.“) für sich, wie bei den Sitzplänen. Bisher stand davor ein
+  Gedankenstrich. Beim Ablegen von Materialien, die an einem unsicheren Ort liegen, folgt die Warnung als eigener Satz
+  und endet wie die übrigen Warnungen mit „— besser an einen sicheren Ort kopieren und neu verknüpfen.“ Bisher hing sie
+  mit Gedankenstrich und Semikolon an der Bestätigung. „Auch neu anlegen ließ sich der Behälter nicht“ heißt jetzt
+  „Der Behälter ließ sich auch nicht neu anlegen“. Die Unterzeile des Blatts „Verschlüsselung“ sagt bei nicht
+  versiegelt gesicherten Lesezeichen kein „noch“ mehr, denn das Wort klang bei einer Sperre aus einer neueren Fassung
+  nach einer Zusage.
+- **Abhilfe bei gesperrtem Sichern:** Die Einrichtung und das Blatt „Verschlüsselung“ raten nur noch dann zu
+  „Beschreibungen und Kommentare kürzen oder Vorhaben entfernen“, wenn die Planung zu groß ist. Bisher stand der Rat
+  bei jeder Sperre, auch wenn Kürzen nicht half.
+- **Zu großes Archiv oder zu große Jahresdatei der Lernenden:** Überschreiten das Archiv oder die Jahresdatei ihre
+  Grenze, nennt die Meldung die Größe, beim Archiv auch den Ausweg. Bisher konnte zuerst die Grenze beim Zurücklesen
+  greifen, und die Meldung nannte nur sie.
+- **Satzzeichen und Bezüge:** An einigen Stellen standen zwei Punkte hintereinander oder „.;“, oder ein „er“, „sie“
+  oder „ihn“ bezog sich auf das falsche Wort. Diese Stellen sind berichtigt.
+
 ## [2.9.6 (102)] - 2026-12-03
 
 Behebungen nach einer externen Review von 2.9.5: Solange keine Planung offen ist, lässt die App Sitzpläne, Lernende und
