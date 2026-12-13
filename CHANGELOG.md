@@ -16,6 +16,112 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.8 (104)] - 2026-12-13
+
+Diese Fassung arbeitet die offenen Punkte der Fassungen davor und die Befunde einer externen Review auf: Jeder Punkt
+ist behoben oder mit Begründung entschieden. Dazu hängen die Dialoge des Systems jetzt am Fenster der Planung, und die
+Übersicht der Verschlüsselung trägt einen Knopf für Rettungskopien. Die Daten bleiben in Fassung 2.
+
+### Added
+
+- **Knopf „Rettungskopien versiegeln …“:** Die Übersicht der Verschlüsselung zeigt ihn unter den unverschlüsselten
+  Dateien, wenn darunter eine Rettungskopie liegt. Der Knopf stellt für die Rettungskopien die Rückfrage „Versiegeln“ oder
+  „Liegen lassen“, beliebig oft, und fasst andere Dateien nicht an. Bisher kam die Frage nur einmal, nach dem Öffnen.
+- **Hinweis beim Start, wenn Klartext an der Stelle der versiegelten Ablage liegt:** Hat die App die Planung zuletzt
+  verschlüsselt gesichert, liegt beim Start aber eine Planung im Klartext an ihrer Stelle, und fehlt die Fassung davor, sagt die
+  App es in einem Hinweis, der stehen bleibt, bis „OK“ gedrückt ist. Bisher kam dazu kein eigener Hinweis.
+
+### Changed
+
+- **Dialoge des Systems hängen am Fenster der Planung:** Öffnen, Sichern, „Als PDF sichern“ und Drucken aus dem
+  Hauptfenster hängen als Bogen am Fenster und wandern mit ihm. Bisher standen sie als freies Fenster davor. Im
+  Namensfeld des Dialogs wirken ⌘X, ⌘C, ⌘V, ⌘A, ⌘Z und ⇧⌘Z. Solange ein solcher Dialog hängt, ruhen die Kurzbefehle der
+  App und der Verlauf der Planung, wie hinter einem Blatt. Die App öffnet in dieser Zeit keine Datei aus Finder oder
+  Dock und bittet nach dem Schließen des Dialogs, die Datei erneut zu öffnen. Öffnet sich ein solcher Dialog, endet
+  die Tour wie bei einem Blatt. Hängt ein solcher Dialog am Sitzplan-Editor oder am Blatt „Lernende“, nimmt
+  „Widerrufen“ dahinter keinen Schritt in diesem Blatt zurück.
+- **Meldungsfenster:** Ein Meldungsfenster mit nur einem Knopf trägt die Überschrift „Hinweis“, eines mit zwei oder
+  drei Knöpfen „Rückfrage“. Bisher hieß jedes „Rückfrage“.
+- **Namen aus fremden Dateien:** Meldungen und Rückfragen von App und Web App zeigen Datei- und andere Namen ohne
+  Steuer- und Richtungszeichen.
+- **Blatt „Vorhaben“:** Die jüngste Meldung steht auch im Blatt selbst über den Knöpfen. Fünf Sätze, die im Fuß eines
+  Blatts stehen können, sind kürzer.
+- **Wortlaute:** Ließ sich eine Datei nicht lesen, steht der Grund hinter der Datei („„x.json“ wurde nicht geöffnet:
+  …“). Einige Gründe tragen ihre Anweisung in einem zweiten Satz. Die Meldung zu einem unvollendeten
+  Schuljahreswechsel nennt ihn „diesen Übergang“, wie die Werkzeugleiste. Enthält eine Sitzplandatei im Klartext
+  keinen Sitzplan mehr, sagen Rückfrage und Meldung das, statt „0 Sitzpläne“ zu zählen. Vor der Freigabe mit Touch ID
+  heißt es „… möchte die Planung entsperren“. Lehnt die App etwas ab, weil die Daten der Lernenden noch
+  nicht gelesen sind, sagt die Meldung „noch nicht gelesen“.
+- **Hinweise in Blättern:** 19 Hinweistexte stehen in ganzen Sätzen statt in Reihen aus Gedankenstrich, Semikolon und
+  Doppelpunkt (Archiv, „Aus IServ importieren“, Lernende, „Neue Planung“, „Vorhaben“, Einstellungen und Hilfe).
+- **Startbildschirm „Planung verschlüsselt“:** Die Knopfreihe behält ihre volle Breite. Der Untertitel der Kopfleiste
+  lautet dort „Planung verschlüsselt“ und bei einer Planung aus einer neueren Fassung „Planung aus einer neueren
+  Fassung“. Bisher stand in beiden Fällen „Noch keine Planung angelegt“.
+- **Rückfrage zu Sitzplänen im Klartext:** Escape wählt nichts mehr, und die Frage bleibt stehen, bis jemand
+  „Versiegeln“ oder „Beiseitelegen“ wählt. Bisher legte Escape die Sitzpläne im Klartext beiseite.
+- **„Versiegeln“ in der Rückfrage zu Rettungskopien:** Jede so versiegelte Datei trägt im Kopf den Inhalt „Rohdaten“,
+  auch die Kopie einer Planung. Die App lädt eine untergeschobene Datei so nicht als Planung. Die App öffnet eine so
+  versiegelte Kopie einer Planung erst nach dem Aufheben der Verschlüsselung wieder, und die Rückfrage sagt es.
+- **Beipackzettel des Abbilds:** Der Abschnitt „Verschlüsselung“ sagt jetzt, dass die App nichts an der Ablage
+  ändert, bis ein abgebrochener Schritt vollendet oder zurückgenommen ist. Bisher nannte der Satz nur den vollendeten
+  Schritt. Neu beschrieben ist auch der Fall, dass sich der Ordner der Ablage beim Start nicht
+  lesen lässt.
+- **Web App:** Wo die Web App bei einer Datei oder einem Behälter aus einer neueren Fassung oder bei einem Stand aus
+  einer anderen Fassung der Web App einen Rat gibt, lautet er „bitte die neueste Web App öffnen.“ Die Web App weist
+  Weblinks mit IPv4-Adressen in ungewöhnlicher Schreibweise ab wie die App.
+
+### Fixed
+
+- **Dialoge nach einer Rückfrage:** Nach „Als Klartext sichern“ (Ablage → Als Klartext-JSON sichern …), „Als CSV
+  sichern“ (Ablage → Lernende als CSV sichern …) und „Auswählen …“ (ein Material aus dem Raster, auf das die App noch
+  keinen Zugriff hat) öffnet sich jetzt der Dialog zum Sichern oder Auswählen. Bisher geschah nach diesen Knöpfen
+  nichts.
+- **Nicht lesbare Dateien neben der Planung:** Eine Datei, die weder Klartext noch verschlüsselter Behälter ist, heißt
+  in Rückfrage und Übersicht nicht mehr „im Klartext“ oder „unverschlüsselt“. Beide nennen sie in einem eigenen Satz.
+  Liegen daneben auch lesbare Dateien im Klartext, nennt die Übersicht die nicht lesbaren als „weitere“.
+- **Rettungskopien:** Fällt eine zweite Rettungskopie auf denselben Namen, bekommt sie einen Zähler und ersetzt die
+  erste nicht mehr. Die Rückfrage nennt einen symbolischen Verweis unter dem Namen einer Rettungskopie nicht, und
+  „Versiegeln“ ersetzt ihn nicht. Die App versiegelt keine Datei, die zwischen Frage und Antwort geleert wurde. Die
+  Meldung nennt nach Grund gruppiert, was sich nicht versiegeln ließ.
+- **Die Fassung davor nach dem Öffnen einer verschlüsselten Planung in einer Ablage ohne Planung:** Der Start bewahrt
+  sie als gestempelte Kopie, und unter `planung-vorher.json` liegt sofort der übernommene Stand, versiegelt. Bisher
+  blieb dort bis zum ersten Sichern der alte Stand, auch im Klartext. Eine Fassung davor im Klartext bleibt als
+  gestempelte Kopie liegen, bis „Versiegeln“ gewählt ist. Rückfrage und Übersicht nennen sie.
+- **Nach einem nachgeholten Einsetzen:** Blieb das Einsetzen eines Übergangs unvollendet (etwa nach einem
+  Plattenfehler) und holt ein späteres Sichern es nach, öffnet die App die Lernendendaten jetzt in derselben Sitzung,
+  liest die Sitzpläne und stellt ihre Rückfragen. Bisher geschah das erst beim nächsten Start. Dabei bleibt es, wenn
+  erst das Sichern beim Beenden das Einsetzen nachholt.
+- **Eine weitere Datei, während die App noch eine Passphrase oder einen Wiederherstellungsschlüssel prüft:** Die App
+  öffnet sie nicht und meldet es mit der Bitte, die Datei erneut zu öffnen. Bisher nahm sie die Datei an, und der
+  erste Klick auf „Entsperren“ blieb dann ohne Wirkung und ohne Meldung. Dasselbe gilt für „Ablage → Lernende
+  einlesen …“ mit einem Export unter einem anderen Schlüssel.
+- **Unlesbarer Ordner der Ablage:** Lässt sich der Ordner beim Start nicht lesen, sind neben der Ablage auch
+  Lesezeichen, Sitzpläne und Lernende zu. Bisher blieben Lesezeichen und Sitzpläne offen.
+- **„Neue Planung …“ bei gesperrter Ablage:** Die App nennt gleich den Grund und öffnet kein Blatt. Das gilt, wenn
+  sich der Ordner der Ablage nicht lesen lässt, und ebenso bei einem unterbrochenen Übergang. Bisher öffnete sich das
+  Blatt, und erst „Planung anlegen“ wies ab.
+- **Lesezeichen beim Einschalten der Verschlüsselung und bei der Übernahme:** Ein Behälter der Lesezeichen, der sich
+  nicht öffnen lässt, weist beides ab, wie bei den Sitzplänen. Scheitert ein Übergang erst danach, entfernt die App
+  die eben angelegten Kopien der Lesezeichen und der Sitzpläne wieder. Bisher blieben sie liegen.
+- **Meldung nach dem Einschalten der Verschlüsselung:** Bleibt dabei etwas offen, kündigt die Meldung die
+  Sicherungskopie für das nächste Beenden nur noch an, wenn ein Zielordner gewählt und die Sicherungskopie eingeschaltet
+  ist. Bisher stand der Satz immer da.
+- **Unlesbare Sitzplandatei beim Einschalten der Verschlüsselung:** Die Meldung sagt, dass die Sitzpläne unangetastet
+  bleiben und die App sie bei einem späteren Start prüft. Bisher hieß es, sie lägen noch im Klartext.
+- **Meldungen unter einer Rückfrage:** Läuft die Zeit einer Meldung ab, während eine Rückfrage im Hauptfenster
+  steht, bleibt die Meldung stehen, und ihre Zeit beginnt nach der Antwort neu. Bisher war sie nach der Antwort fort.
+- **Sitzpläne ohne Klasse:** Ließ sich beim Aufräumen die Rettungskopie nicht schreiben, meldet die App es, und die
+  Pläne bleiben in der Datei.
+- **Stand der letzten Sicherungskopie nach „Beiseitelegen und neu beginnen“:** Die Einstellungen nennen „noch nie“,
+  bis die neue Planung ihre erste Kopie hat. Bisher stand dort weiter der alte Zeitpunkt.
+- **Ein Archiv der Lernendenverwaltung ohne Jahresdatei nach einer Übernahme:** Ist es fremd, beschädigt oder
+  unverschlüsselt, legt die App es gleich nach der Übernahme beiseite und meldet es. Bisher geschah das erst beim
+  nächsten Start.
+- **Ein Ordner der Ablage, den es noch nicht gibt:** Das Öffnen auf einem frischen Mac meldet ihn nicht mehr als Rest.
+- **Web App, Zusage nach dem Tipp auf die Diskette:** Sagt die Web App zu, dass die Datei gerade geschrieben wird,
+  meldet der laufende Vorgang danach auch ein Scheitern. Hatte er den Stand beim Tipp schon gelesen, schreibt erst der
+  nächste Vorgang die letzte Änderung. Scheitert dieser Vorgang, meldet die Web App auch das.
+
 ## [2.9.7 (103)] - 2026-12-06
 
 Die Wortlaute von App und Web App in natürlichem Deutsch (Satzstellung, Kongruenz, Zahlformen, Anrede, Satzbau);
