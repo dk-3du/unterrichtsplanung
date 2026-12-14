@@ -16,6 +16,35 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.9 (105)] - 2026-12-14
+
+Diese Fassung fragt beim Beenden nach, wenn ein Vorhaben oder ein Sitzplan noch ungesicherte Änderungen trägt. Dazu
+behebt sie Fehler bei Tastenkürzeln, Weblinks und Meldungen, zum Teil aus einer externen Review. Die Daten bleiben in
+Fassung 2.
+
+### Fixed
+
+- **Beenden mit ungesicherten Änderungen:** ⌘Q fragt nach, wenn im Vorhaben-Blatt oder im Sitzplan-Editor noch nicht
+  übernommene Änderungen stehen. Bisher gingen sie ohne Nachfrage verloren.
+- **Eingaben, die noch im Feld stehen:** Ein getipptes Datum, eine Notiz oder eine Namensliste zählt auch dann als
+  ungesicherte Änderung, wenn die Schreibmarke noch im Feld steht. Bisher gingen solche Eingaben beim Beenden und teils beim
+  Abbrechen ohne Nachfrage verloren.
+- **Getipptes Datum bei Maßnahmen und Vereinbarungen:** Das Datum gilt für die Person, bei der es eingetragen wurde. Bisher
+  stand es bei einer anderen Person, wenn gleich nach dem Tippen deren Zeile angeklickt wurde. Bei Mitteilungen ging der Tag
+  des Rücklaufs in diesem Fall verloren.
+- **Bezeichnung der Planung ändern:** Sie lässt sich unter „Einstellungen“ → „Zeitraum“ ändern. Bisher war sie nach dem
+  Anlegen nicht mehr zu ändern.
+- **Tastenkürzel beim Ändern eines Titels:** ⌘A, ⌘C, ⌘X und ⌘V gelten nach „Titel ändern“ sofort dem Text. Bisher
+  wirkten sie bis zum ersten getippten Zeichen auf die Vorhaben im Raster. ⌘A wählte dann alle Vorhaben aus, und ⌘V
+  fügte ein vorher kopiertes Vorhaben ein.
+- **Lernende aus einer neueren Fassung einlesen:** Die Meldung sagt, dass die Datei aus einer neueren Fassung stammt.
+  Bisher hieß es, sie sei kein Export der Lernendenverwaltung.
+- **Weblinks:** Die App weist Adressen ab, deren Rechnername ein kodiertes Prozentzeichen enthält, wie die Web App.
+  Bisher änderte sich eine solche Adresse bei jedem Öffnen der Planung.
+- **Import aus IServ:** Die Auswahl der Spalten zeigt die Überschriften ohne unsichtbare Steuerzeichen.
+- **Neue Statusdatei in der Web App:** Die Web App schreibt den Stand sofort in eine neu gewählte Statusdatei, auch
+  wenn sie noch in die bisherige schreibt. Bisher blieb die neue Datei kurz leer.
+
 ## [2.9.8 (104)] - 2026-12-13
 
 Diese Fassung arbeitet die offenen Punkte der Fassungen davor und die Befunde einer externen Review auf: Jeder Punkt
