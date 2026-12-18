@@ -16,6 +16,33 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.10 (106)] - 2026-12-18
+
+Eingaben, die noch im Feld stehen, gelten in dieser Fassung auch dann, wenn „Übernehmen“ über eine Bedienungshilfe
+gedrückt wird. Dazu behebt die Fassung Fehler bei der Wahl in Tabellen, beim Schließen mit ⎋, bei Meldungen und
+Weblinks sowie in der Web App, zum Teil nach Hinweisen einer externen Review. Die Daten bleiben in Fassung 2.
+
+### Fixed
+
+- **Eingaben im Feld beim Übernehmen:** Ein getipptes Datum, ein Titel, eine Notiz oder ein Name gilt auch dann, wenn
+  „Übernehmen“, „Anlegen“ oder „Fertig“ über die Sprachsteuerung oder eine andere Bedienungshilfe gedrückt wird. Bisher
+  fehlte die Eingabe danach.
+- **⎋ in drei Blättern:** In „Ferien und unterrichtsfreie Zeiten“, „Prüfungen“ und „Klassen/Kurse und Fächer“ wirkt ⎋
+  jetzt wie „Fertig“, und was noch im Feld steht, gilt sofort. Bisher galt es erst später und ohne Meldung.
+- **Eingaben beim Beenden:** Eine Eingabe, die beim Beenden in „Ferien und unterrichtsfreie Zeiten“, „Prüfungen“ oder
+  „Klassen/Kurse und Fächer“ noch im Feld steht, wird jetzt gesichert. Bisher ging sie verloren.
+- **Erster Klick in den Tabellen von „Lernende“:** Eine Lerngruppe oder Zeile ist schon mit dem ersten Klick gewählt,
+  auch gleich nach dem Öffnen, nach dem Wechsel des Reiters und nach dem Ändern eines Namens. Bisher war dort oft ein
+  zweiter Klick nötig.
+- **Unlesbare Sitzpläne:** Lässt sich die Datei der Sitzpläne nicht lesen, meldet die App nach dem Einschalten der
+  Verschlüsselung nicht mehr, dass sie noch im Klartext liegen.
+- **Meldungen zu beschädigten Dateien:** Die App zeigt Text aus einer beschädigten Datei ohne unsichtbare Steuerzeichen,
+  jetzt auch im Hinweis, warum eine Datei gesperrt ist.
+- **Weblinks:** Die App weist eine IPv6-Adresse mit Zonenangabe oder mit ungültigem IPv4-Teil ab, wie die Web App.
+- **Neue Statusdatei in der Web App:** Die Verbindung zu einer neu angelegten Statusdatei bleibt bestehen, auch wenn
+  danach dieselbe Planung noch einmal geöffnet wird. Bisher löste sie sich dann ohne Meldung, wenn die Web App beim
+  Anlegen noch die bisherige Datei einlas.
+
 ## [2.9.9 (105)] - 2026-12-14
 
 Diese Fassung fragt beim Beenden nach, wenn ein Vorhaben oder ein Sitzplan noch ungesicherte Änderungen trägt. Dazu
