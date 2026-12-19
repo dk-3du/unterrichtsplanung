@@ -16,6 +16,27 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.11 (107)] - 2026-12-19
+
+Diese Fassung behebt kleinere Fehler bei Klicks in die Seitenleiste, bei Eingaben, die noch im Feld stehen, und in der
+Web App, zum Teil aus einer externen Review. Die Daten bleiben in Fassung 2.
+
+### Fixed
+
+- **Erster Klick in die Seitenleiste:** Im Vorhaben-Blatt wechselt schon der erste Klick in die Seitenleiste die Seite,
+  auch wenn gerade ein Datum getippt wurde. Bisher wechselte erst der zweite.
+- **Sitzplan drucken mit einem Namen im Feld:** Ein Tischname, der bei ⌘P oder ⇧⌘P noch im Feld steht, erscheint im
+  Ausdruck und im PDF. Bisher stand dort der alte Name.
+- **Eingaben im Feld bei weiteren Handlungen:** Eine Eingabe im Blatt „Lernende“ wird übernommen, auch wenn die
+  Sprachsteuerung oder eine andere Bedienungshilfe den Reiter oder die Ansicht wechselt oder „Für diese Person
+  entfernen“ drückt. Bisher fehlte sie dann. Im Sitzplan-Editor fragt „Abbrechen“ auf diesem Weg nach, wenn ein
+  Tischname getippt ist, und „Namen neu eingeben …“ übernimmt ihn in die Liste.
+- **Knöpfe bei Maßnahmen:** Die Knöpfe „Auch für …“, „Für diese Person entfernen“ und „Löschen …“ einer Maßnahme stehen
+  in einer eigenen Zeile, wie bei den Vereinbarungen. Bisher waren ihre Beschriftungen abgeschnitten, wenn die Maßnahme
+  für mehrere Personen galt.
+- **Web App, Statusdatei:** Die Web App meldet eine Statusdatei, die nicht mehr gilt, auch dann, wenn sie in derselben
+  Sitzung schon eine andere Datei gemeldet hat. Ein überholtes Verbinden bittet nicht mehr darum, erneut zu sichern.
+
 ## [2.9.10 (106)] - 2026-12-18
 
 Eingaben, die noch im Feld stehen, gelten in dieser Fassung auch dann, wenn „Übernehmen“ über eine Bedienungshilfe
