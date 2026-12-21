@@ -16,6 +16,32 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [2.9.12 (108)] - 2026-12-21
+
+Diese Fassung behebt einen Fehler bei Titeln, die im Raster getippt und noch nicht bestätigt sind. Die Daten bleiben in
+Fassung 2.
+
+### Fixed
+
+- **Titel im Raster beim Beenden:** Ein Titel, der an einer Kachel im Raster getippt und noch nicht mit ⏎ bestätigt ist,
+  wird beim Beenden mit ⌘Q übernommen. Bisher ging er verloren. ⎋ verwirft ihn weiterhin.
+- **Titel im Raster beim Drucken und Sichern:** Ein solcher Titel erscheint auch im Ausdruck, im PDF und in der
+  JSON-Datei, wenn ⌘P, ⇧⌘P, ⌘S oder ⌥⌘S gedrückt wird, während er noch im Feld steht. Bisher konnte dort der alte Titel
+  stehen.
+- **Titel im Raster beim Schieben in der Zelle:** Wird ein Vorhaben mit ⌥⌘↑ oder ⌥⌘↓ in seiner Zelle verschoben, während
+  sein Titel noch im Feld steht, wird der Titel zuerst übernommen. Bisher ging er dabei verloren.
+- **Titel im Raster beim Rechtsklick:** Wird das Kontextmenü einer Kachel oder einer Zelle geöffnet, während ein Titel
+  noch im Feld steht, wird der Titel zuerst übernommen. Bisher konnten „Öffnen“ und danach „Übernehmen“ den getippten
+  Titel mit dem alten überschreiben.
+- **Titel im Raster beim Schließen des Fensters:** Endet die App mit ⌘W am letzten Fenster, wird ein solcher Titel
+  ebenfalls übernommen. Bisher ging er verloren.
+- **Titel im Raster beim Öffnen eines Blatts:** Öffnet sich ein Blatt über dem Raster (etwa „Klassen/Kurse und Fächer“
+  mit ⌘K, oder „Neues Vorhaben …“ mit ⌘T), während ein Titel noch im Feld steht, wird der Titel zuerst übernommen.
+  Bisher blieb das Feld unter dem Blatt stehen, und der Titel konnte verloren gehen, wenn im Blatt eine Klasse verschoben
+  wurde. ⎋ im Feld verwirft den getippten Titel weiterhin.
+- **Namensvorschlag beim Sichern als PDF:** Der Dialog schlägt den Dateinamen aus dem aktuellen Titel der Planung vor,
+  auch wenn der Titel unmittelbar zuvor geändert wurde.
+
 ## [2.9.11 (107)] - 2026-12-19
 
 Diese Fassung behebt kleinere Fehler bei Klicks in die Seitenleiste, bei Eingaben, die noch im Feld stehen, und in der
