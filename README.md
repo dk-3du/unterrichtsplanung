@@ -42,13 +42,17 @@ dem eigenen Mac und lassen sich verschlüsseln.
 
 - **Das Schuljahr auf einen Blick** — alle Klassen und Kurse über das ganze Jahr in einer Übersicht; Ferien und freie Tage
   sind eingetragen, jedes Fach hat seine Farbe.
+- **Stundenplan** — er nennt regelmäßig wiederkehrende Vorhaben (z. B. Unterricht) je Wochentag, in einem eigenen
+  Zeitraster und auf Wunsch mit Raum. A- und B-Wochen sind möglich, ebenso ein neuer Plan ab einem gewählten Tag, etwa
+  zum Halbjahr.
 - **Stunden und Vorhaben planen** — Klassenarbeiten, Korrekturen, Hausaufgaben und Dringendes fallen sofort ins Auge.
 - **Material immer zur Hand** — Arbeitsblätter, Präsentationen, Ordner und Links einfach auf eine Stunde ziehen; ein Klick
   öffnet sie wieder. Auf Wunsch lassen sich auch die Materialien von [3ducation.org](https://3ducation.org) direkt in der
   App auswählen und als Link hinterlegen — zum Abrufen und Verwenden im Unterricht.
 - **Jede Klasse mit allem, was dazugehört** — Curriculum, Notenliste und Sitzplan liegen direkt bei der Klasse.
 - **Sitzpläne** entwerfen, ausdrucken oder als PDF weitergeben.
-- **Was heute ansteht** — alles für den heutigen Tag in einer Liste zum Abhaken.
+- **Was heute ansteht** — alles für den heutigen Tag in einer Liste zum Abhaken, nach dem Stundenplan in chronologischer
+  Reihenfolge.
 - **Lerngruppen im Blick** — Schülerinnen und Schüler aus IServ übernehmen oder von Hand eintragen, Mitteilungen samt
   Rücklauf, Maßnahmen und Termine verfolgen; am Schuljahresende kommt alles ins Archiv.
 - **Auf dem iPad im Unterricht** (optional) — eine schlanke Web App zeigt die Planung an; Abgehaktes und Notizen gehen an
@@ -57,6 +61,16 @@ dem eigenen Mac und lassen sich verschlüsseln.
   in die eigene, optionale Cloudablage oder auf einen Wechseldatenträger (z. B. USB-Stick) geht, ist stets verschlüsselt.
   Die Lernendenverwaltung bleibt auf dem Mac; was in Titel, Beschreibung oder Kommentar eines Vorhabens steht — auch im
   Titel eines Termins —, gehört zur Planung und erscheint bei Verwendung der Web App auch auf dem iPad.
+
+<p align="center">
+  <img src="Bildschirmfotos/08-stundenplan.png" width="100%" alt="Die Seite „Stundenplan“ im Blatt „Klassen/Kurse und Fächer“ über dem Wochenraster: ein Zeitraster mit sechs Stunden von Montag bis Freitag, darin die Klassen 5b, 6a, 7c, 8b und 9a und die Klassenleitung der 6a in den Farben ihrer Fächer, jeder Eintrag mit Raum, darunter die Auswahl für A- und B-Wochen.">
+</p>
+<p align="center"><sub>Der Stundenplan: regelmäßig wiederkehrende Vorhaben je Wochentag, mit Uhrzeit und Raum.</sub></p>
+
+<p align="center">
+  <img src="Bildschirmfotos/09-heute.png" width="100%" alt="Das Blatt „Heute“ über dem Wochenraster: unter „Stundenplan“ drei Stunden mit Uhrzeit, Klasse, Raum und Vorhaben, darunter zwei Vorhaben der Woche ohne festen Tag, jedes Vorhaben mit einem Haken zum Abschließen.">
+</p>
+<p align="center"><sub>Was heute ansteht: der Stundenplan des Tages mit seinen Vorhaben, als Liste zum Abhaken.</sub></p>
 
 <p align="center">
   <img src="Bildschirmfotos/07-vorhaben-blatt.png" width="100%" alt="Das Blatt eines Vorhabens der 6a in Mathematik, „Brüche als Anteile“, über dem Wochenraster: links die Leiste mit Grundlegendes, Kommentar, Prüfung, Termin, Hausaufgabe, Material und Links, rechts Titel, Beschreibung, Klasse, Woche, Wochentag, Datum und die Kennzeichen des Vorhabens.">
@@ -72,11 +86,6 @@ dem eigenen Mac und lassen sich verschlüsseln.
   <img src="Bildschirmfotos/04-lerngruppen-mitteilung.png" width="100%" alt="Die Lernendenverwaltung: links die Lerngruppen, rechts für die 6a der Elternbrief zum Wandertag mit dem Rücklauf jedes Kindes — 17 von 22 zurück, die meisten erledigt, einzelne abgelehnt oder noch offen. Alle Namen sind erfunden.">
 </p>
 <p align="center"><sub>Lerngruppen im Blick: Wer hat den Elternbrief schon zurückgegeben?</sub></p>
-
-<p align="center">
-  <img src="Bildschirmfotos/03-tagesliste.png" width="100%" alt="Das Blatt „Heute anstehende Vorhaben“ über dem Wochenraster: der für heute eingetragene Klassenrat der 6a (Klassenleitung) und die Vorhaben der Woche ohne festen Tag, jedes mit einem Haken zum Abschließen.">
-</p>
-<p align="center"><sub>Was heute ansteht — als Liste zum Abhaken.</sub></p>
 
 <p align="center">
   <img src="Bildschirmfotos/05-sitzplan.png" width="100%" alt="Das Blatt „Sitzplan — 7c · Informatik“ über dem Wochenraster: Doppeltische mit erfundenen Namen, vorn Tafel und Lehrertisch, oben Knöpfe für Tische, Namen, PDF und Drucken, unten „Abbrechen“ und „Übernehmen“.">
@@ -98,7 +107,7 @@ selbst; für ein Update genügt es, die neue App über die alte zu ziehen — Pl
 Planung kommt über eine Cloudablage oder einen Wechseldatenträger (z. B. USB-Stick) aufs iPad: Auf Wunsch legt die App
 beim Beenden eine Sicherungsdatei dort ab — stets verschlüsselt —, und die Web App öffnet sie mit der Passphrase.
 
-Wer die App selbst bauen möchte, findet den Quelltext im Ordner [`macOS-App/v108/`](macOS-App/v108/).
+Wer die App selbst bauen möchte, findet den Quelltext im Ordner [`macOS-App/v109/`](macOS-App/v109/).
 
 ## Voraussetzungen
 
@@ -116,6 +125,8 @@ Lizenz für welche Datei gilt, steht in [`REUSE.toml`](REUSE.toml). © 2026 Domi
 
 **English.** *Unterrichtsplanung* puts a teacher's whole school year in one overview, with the matching worksheets, folders
 and links right next to each lesson; materials from 3ducation.org can be picked directly in the app and attached as links.
+A timetable holds everything that recurs each week, with alternating A and B weeks if needed, and a daily list shows it in
+chronological order together with what is planned for the day.
 Optionally, the app also keeps track of student groups, notices such as letters to
 parents and their replies, agreed measures and appointments. An optional, slimmer web app shows the plan on the iPad in
 class: lessons are checked off there and a short note goes back to the Mac, while all planning happens in the Mac app; the

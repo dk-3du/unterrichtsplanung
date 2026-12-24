@@ -16,6 +16,35 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.0 (109)] - 2026-12-24
+
+Diese Fassung bringt den Stundenplan. „Heute“ zeigt den Tag in der Folge der Uhrzeit. Die Daten bleiben in Fassung 2.
+
+### Added
+
+- **Stundenplan:** „Klassen/Kurse und Fächer“ (⌘K) hat den neuen Eintrag „Stundenplan“. Er nimmt regelmäßig
+  wiederkehrende Vorhaben auf, etwa Unterricht, in einem eigenen Zeitraster oder mit freier Uhrzeit, auf Wunsch mit Raum.
+  Ein Doppelklick bearbeitet einen Eintrag, Ziehen verschiebt ihn, ein Rechtsklick zeigt weitere Optionen.
+  Wochentag und Stunde lassen sich auch unter „Bearbeiten …“ ändern, ohne Maus.
+  Eine neue Planung übernimmt das Zeitraster und die Regel für A- und B-Wochen.
+- **A- und B-Wochen:** Sie wechseln fortlaufend, nach Kalenderwoche oder nach Schulwoche. Jeder Eintrag gilt in jeder Woche,
+  nur in A-Wochen oder nur in B-Wochen.
+- **Mehrere Pläne:** Ein neuer Plan gilt ab dem gewählten Tag, etwa zum Halbjahr. Bis dahin gilt der bisherige.
+- **Stundenplan in der Web App:** Das Blatt „Klassen/Kurse“ nennt je Klasse und Kurs die Stunden des Plans, der
+  heute gilt.
+
+### Changed
+
+- **„Heute“:** Das Blatt „Heute anstehende Vorhaben“ (⌘D) heißt „Heute“. Es zeigt die Stunden des Tages in der Folge der
+  Uhrzeit, die Vorhaben unter der ersten Stunde ihrer Klasse und darunter die weiteren Vorhaben. Ohne Stunden mit
+  Uhrzeit zeigt es die beiden Gruppen wie bisher. Die Web App zeigt dasselbe. Einen Termin nennt sie in „Heute“
+  jetzt mit seiner Uhrzeit, auch ohne Stundenplan.
+- **Unterrichtstage:** Sie folgen aus dem Stundenplan. Die Spalte mit den Kästchen „Mo.“ bis „Fr.“ unter „Klassen/Kurse“
+  entfällt. Tage aus bisherigen Planungen stehen im Stundenplan als Einträge ohne Uhrzeit.
+- **App-Symbol:** App und Web App tragen ein neues Symbol.
+- **Ältere Versionen:** Eine Version vor 3.0.0 liest die Planungsdatei weiterhin. Sichert sie die Datei, geht der
+  Stundenplan verloren, die Unterrichtstage bleiben.
+
 ## [2.9.12 (108)] - 2026-12-21
 
 Diese Fassung behebt einen Fehler bei Titeln, die im Raster getippt und noch nicht bestätigt sind. Die Daten bleiben in
@@ -985,7 +1014,7 @@ Ablegen von Dateien und Links auf ein Vorhaben im Raster und ein Stand für mehr
   „Links“, in einem Schritt, den ⌘Z zurücknimmt. Die Zielkachel trägt beim Ziehen einen Ring; ein „+“ zeigt sich nur
   über einer Kachel, nicht daneben, nicht in einer leeren Zelle und nicht, solange ein Blatt offen ist. Es gelten die
   Grenzen des Blatts, schon Verknüpftes kommt nicht doppelt; die Meldung nennt das Vorhaben mit Zeile und Woche, etwa
-  „„Photosynthese“ (F5b Biologie · KW 35): 1 Material verknüpft.“ Abgelegt wird nur auf die Kachel unter dem Zeiger,
+  „„Photosynthese“ (5a Biologie · KW 35): 1 Material verknüpft.“ Abgelegt wird nur auf die Kachel unter dem Zeiger,
   gleich, was angewählt ist; die Kachel nimmt kein Dateiversprechen an (eine Datei, die die andere App erst beim
   Ablegen schreibt), wie das Blatt.
 - **Stand für mehrere bei den Mitteilungen:** Die Rücklaufliste wählt mehrere mit ⌘- oder ⇧-Klick auf den Namen und
@@ -1406,7 +1435,7 @@ sieht keine Lernendendaten.
 - **Schuljahreswechsel:** „Neue Planung“ übernimmt die gewählten Lerngruppen
   ins neue Schuljahr — Personen, Mitgliedschaften und offene Anliegen; die
   bisherige Planung geht samt ihren Lernendendaten ins Archiv. „Lerngruppen
-  hochstufen“ schlägt die Namen eine Stufe höher vor (aus „G6a“ wird „G7a“,
+  hochstufen“ schlägt die Namen eine Stufe höher vor (aus „K6a“ wird „K7a“,
   änderbar) und ordnet jede Gruppe einer Zeile der neuen Planung zu; das Fach
   folgt der Zeile. Öffnet ⌘O eine Planung anderer Herkunft, fragt das Blatt
   dasselbe — „Neues Schuljahr öffnen“, „Früheres Schuljahr öffnen“ oder
