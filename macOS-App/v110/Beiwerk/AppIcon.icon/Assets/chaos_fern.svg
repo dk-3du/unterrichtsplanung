@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- SPDX-FileCopyrightText: 2026 Dominik Kluge -->
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="kachel_a" x1="-18.9" y1="-65.9" x2="18.9" y2="65.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EEFDEC"/>
+      <stop offset="1" stop-color="#BEC2D9"/>
+    </linearGradient>
+    <linearGradient id="kachel_b" x1="-34.6" y1="-63.8" x2="34.6" y2="63.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F7FFF3"/>
+      <stop offset="1" stop-color="#B9C6DC"/>
+    </linearGradient>
+    <linearGradient id="kachel_c" x1="-40.0" y1="-60.5" x2="40.0" y2="60.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F5F9EC"/>
+      <stop offset="1" stop-color="#C5BFDA"/>
+    </linearGradient>
+    <linearGradient id="kachel_d" x1="-32.4" y1="-69.5" x2="32.4" y2="69.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F9FAEC"/>
+      <stop offset="1" stop-color="#C5C7E1"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(202.6 208.1) rotate(-36)">
+    <rect x="-70.0" y="-70.0" width="140.1" height="140.1" rx="37.4" fill="url(#kachel_a)" fill-opacity="0.24"/>
+    <rect x="-68.5" y="-68.5" width="137.1" height="137.1" rx="35.9" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3.0"/>
+  </g>
+  <g transform="translate(457.2 183.5) rotate(25)">
+    <rect x="-74.0" y="-74.0" width="148.1" height="148.1" rx="38.6" fill="url(#kachel_b)" fill-opacity="0.3"/>
+    <rect x="-72.5" y="-72.5" width="145.1" height="145.1" rx="37.1" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3.0"/>
+  </g>
+  <g transform="translate(185.2 439.9) rotate(32)">
+    <rect x="-74.0" y="-74.0" width="148.1" height="148.1" rx="39.1" fill="url(#kachel_c)" fill-opacity="0.34"/>
+    <rect x="-72.5" y="-72.5" width="145.1" height="145.1" rx="37.6" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3.0"/>
+  </g>
+  <g transform="translate(736.5 279.3) rotate(-21)">
+    <rect x="-78.2" y="-78.2" width="156.3" height="156.3" rx="40.5" fill="url(#kachel_d)" fill-opacity="0.4"/>
+    <rect x="-76.7" y="-76.7" width="153.3" height="153.3" rx="39.0" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="3.0"/>
+  </g>
+</svg>

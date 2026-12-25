@@ -16,6 +16,26 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.1 (110)] - 2026-12-25
+
+Diese Fassung behebt Fehler im Stundenplan. Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **Wahl „Plan“:** Ein Plan, der nach einer Änderung des Zeitraums an keinem Tag mehr gilt, trägt den Zusatz
+  „(gilt an keinem Tag)“.
+
+### Fixed
+
+- **Zeitraster:** Der Knopf „Stunde hinzufügen“ bleibt beim Eintragen der Stunden unter dem Mauszeiger, die neue Zeile
+  erscheint darüber. Bis 3.0.0 war nach jeder Stunde neu zu rollen.
+- **Widerrufen im Stundenplan:** ⌘Z und ⇧⌘Z gelten dem Stundenplan auch dann, wenn in einem anderen Feld noch eine
+  unlesbare Uhrzeit steht.
+- **Einträge im Stundenplan:** Eine getippte Uhrzeit wird übernommen, bevor ein Eintrag über das Kontextmenü angelegt,
+  bearbeitet oder entfernt wird.
+- **Web App:** Eine Datei mit übermäßig langen Raumangaben hält „Heute“ nicht mehr an. Stunden mit gleichem Beginn
+  stehen unter „Klassen/Kurse“ in der richtigen Folge.
+
 ## [3.0.0 (109)] - 2026-12-24
 
 Diese Fassung bringt den Stundenplan. „Heute“ zeigt den Tag in der Folge der Uhrzeit. Die Daten bleiben in Fassung 2.
