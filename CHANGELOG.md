@@ -16,6 +16,29 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.2 (111)] - 2026-12-27
+
+Diese Fassung behebt Fehler beim Widerrufen, im Sitzplan und in der Menüleiste. Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **Einstellungen:** Die Rückfrage beim Kürzen der Planung nennt auch die Termine, die mit den Vorhaben aus der
+  Lernendenverwaltung gelöscht werden.
+
+### Fixed
+
+- **Personen eines Termins:** ⌘Z bringt eine herausgenommene Person mit ihrem Stand zurück. Bis 3.0.1 nahm es stattdessen
+  einen anderen Schritt zurück.
+- **Haken „stattgefunden“:** ⌘Z nach dem Abhaken bringt jeder Person des Termins ihren Stand und Tag zurück. Bis 3.0.1
+  setzte es alle Personen auf „offen“.
+- **Sitzplan:** „Lehrertisch entfernen“ entfernt nur den Lehrertisch, auch wenn weitere Tische ausgewählt sind.
+  „+ Lehrertisch“ übernimmt zuerst einen gerade getippten Namen. Im Druck passt sich der Plan an, wenn sich das Papier
+  nach dem Öffnen des Druckdialogs ändert.
+- **Namenslisten und Texte:** ⌘Z nimmt Getipptes auch dann zurück, wenn die App das Feld vorher geleert oder ergänzt hat.
+- **Gesperrte Ablage:** „Ablage → Unterbrochenen Übergang beiseitelegen …“ erscheint im Menü, sobald die App die Ablage
+  wegen eines unterbrochenen Übergangs sperrt.
+- **Web App:** Meldungen erscheinen immer im obersten Blatt. Der Druck enthält auch das zuletzt Getippte.
+
 ## [3.0.1 (110)] - 2026-12-25
 
 Diese Fassung behebt Fehler im Stundenplan. Die Daten bleiben in Fassung 2.
