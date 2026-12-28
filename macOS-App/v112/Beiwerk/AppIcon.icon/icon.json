@@ -1,0 +1,74 @@
+{
+  "fill": {
+    "automatic-gradient": "extended-srgb:0.424,0.275,0.729,1.000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "anker.svg",
+          "name": "Anker",
+          "glass": false
+        }
+      ],
+      "name": "Akzent",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.45
+      },
+      "specular": false
+    },
+    {
+      "layers": [
+        {
+          "image-name": "ordnung.svg",
+          "name": "Ordnung",
+          "glass": false
+        }
+      ],
+      "name": "Raster",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.48
+      },
+      "specular": false
+    },
+    {
+      "layers": [
+        {
+          "image-name": "chaos_nah.svg",
+          "name": "Fragmente Nah",
+          "glass": false
+        },
+        {
+          "image-name": "chaos_fern.svg",
+          "name": "Fragmente Fern",
+          "glass": false
+        }
+      ],
+      "name": "Unruhe",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.34
+      },
+      "specular": false
+    },
+    {
+      "layers": [
+        {
+          "image-name": "grund.svg",
+          "name": "Verlauf"
+        }
+      ],
+      "name": "Grund"
+    }
+  ],
+  "supported-platforms": {
+    "circles": [
+      "watchOS"
+    ],
+    "squares": [
+      "macOS"
+    ]
+  }
+}

@@ -16,6 +16,25 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.3 (112)] - 2026-12-28
+
+Diese Fassung behebt je einen seltenen Fehler beim Wechsel der Verschlüsselung und beim Beenden sowie zwei Fehler im
+Sitzplan. Die Daten bleiben in Fassung 2.
+
+### Fixed
+
+- **Verschlüsselung:** Versagt der Datenträger, während die App die Verschlüsselung einschaltet, ändert oder aufhebt,
+  passt ihre Meldung zu dem, was der nächste Start tut. Bis 3.0.2 konnte er einen Wechsel vollenden, den die App als
+  zurückgenommen gemeldet hatte.
+- **Sitzplan:** Ein auf 100 Zeichen gekürzter Name verhindert das Sichern der Sitzpläne nicht mehr. „+ Tisch“ übernimmt
+  einen gerade getippten Namen auch ohne Maus zuerst, etwa mit VoiceOver.
+- **Beenden:** Die App öffnet auch dann weiter Dateien und legt neue Planungen an, wenn das Beenden bei offenem Blatt
+  „Datei entsperren“ abgebrochen wurde. Bis 3.0.2 ging das erst nach einem Neustart.
+
+### Security
+
+- **Prüfstände:** Sie nehmen keine Dateien aus der echten Ablage mehr an.
+
 ## [3.0.2 (111)] - 2026-12-27
 
 Diese Fassung behebt Fehler beim Widerrufen, im Sitzplan und in der Menüleiste. Die Daten bleiben in Fassung 2.

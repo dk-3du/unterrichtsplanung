@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- SPDX-FileCopyrightText: 2026 Dominik Kluge -->
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="kachel_e" x1="-28.8" y1="-69.5" x2="28.8" y2="69.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8FFF6"/>
+      <stop offset="1" stop-color="#B8C4DA"/>
+    </linearGradient>
+    <linearGradient id="kachel_f" x1="-32.4" y1="-69.5" x2="32.4" y2="69.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDFFF0"/>
+      <stop offset="1" stop-color="#C9D2E1"/>
+    </linearGradient>
+    <linearGradient id="kachel_g" x1="-31.2" y1="-70.0" x2="31.2" y2="70.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FCFFF0"/>
+      <stop offset="1" stop-color="#C8CDE8"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(334.1 334.1) rotate(-18)">
+    <rect x="-76.8" y="-76.8" width="153.5" height="153.5" rx="40.3" fill="url(#kachel_e)" fill-opacity="0.43"/>
+    <rect x="-75.2" y="-75.2" width="150.5" height="150.5" rx="38.8" stroke="#FFFFFF" stroke-opacity="0.66" stroke-width="3.0"/>
+  </g>
+  <g transform="translate(238.3 690.0) rotate(-26)">
+    <rect x="-78.2" y="-78.2" width="156.3" height="156.3" rx="41.2" fill="url(#kachel_f)" fill-opacity="0.43"/>
+    <rect x="-76.7" y="-76.7" width="153.3" height="153.3" rx="39.7" stroke="#FFFFFF" stroke-opacity="0.66" stroke-width="3.0"/>
+  </g>
+  <g transform="translate(418.9 454.5) rotate(15)">
+    <rect x="-78.1" y="-78.1" width="156.2" height="156.2" rx="40.7" fill="url(#kachel_g)" fill-opacity="0.52"/>
+    <rect x="-76.6" y="-76.6" width="153.2" height="153.2" rx="39.2" stroke="#FFFFFF" stroke-opacity="0.66" stroke-width="3.0"/>
+  </g>
+</svg>

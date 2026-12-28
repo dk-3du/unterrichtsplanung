@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- SPDX-FileCopyrightText: 2026 Dominik Kluge -->
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="flaeche_k" x1="740.9" y1="705.5" x2="815.5" y2="851.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFAD2"/>
+      <stop offset="1" stop-color="#E0961E"/>
+    </linearGradient>
+    <linearGradient id="rand_k" x1="696.1" y1="696.6" x2="860.3" y2="860.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#FFF6D8"/>
+      <stop offset="0.7" stop-color="#EBCB90"/>
+    </linearGradient>
+    <linearGradient id="band_k" x1="696.1" y1="696.6" x2="860.3" y2="860.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0.36" stop-color="#FFFADE"/>
+      <stop offset="0.66" stop-color="#D48C24"/>
+    </linearGradient>
+  </defs>
+  <rect x="696.1" y="696.6" width="164.2" height="164.2" rx="40.6" fill="url(#rand_k)"/>
+  <rect x="698.3" y="698.8" width="159.8" height="159.8" rx="38.4" fill="url(#band_k)"/>
+  <rect x="702.5" y="703.0" width="151.4" height="151.4" rx="34.2" fill="url(#flaeche_k)"/>
+</svg>
