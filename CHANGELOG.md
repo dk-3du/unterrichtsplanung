@@ -16,6 +16,20 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.4 (113)] - 2026-12-28
+
+Diese Fassung behebt zwei seltene Fehler, einen nach der Übernahme von Vorhaben in eine neue Planung und einen beim
+Beenden. Die Daten bleiben in Fassung 2.
+
+### Fixed
+
+- **Neue Planung:** Jedes übernommene Vorhaben hat eine eigene Kennung. Bis 3.0.3 konnten in seltenen Fällen zwei
+  Vorhaben dieselbe bekommen. Wurde eines davon verschoben oder gelöscht, verschwand das andere. Dasselbe gilt für das
+  Kopieren mehrerer Vorhaben.
+- **Beenden:** Die App endet nicht mehr, solange sie eine neue Passphrase verarbeitet. Das gilt beim Einrichten der
+  Verschlüsselung, beim Ändern der Passphrase und beim Erneuern des Schlüssels. Bis 3.0.3 konnte sie nach ⌘Q enden,
+  bevor eine geänderte Passphrase galt. Dann galt die bisherige weiter, ohne Meldung.
+
 ## [3.0.3 (112)] - 2026-12-28
 
 Diese Fassung behebt je einen seltenen Fehler beim Wechsel der Verschlüsselung und beim Beenden sowie zwei Fehler im
