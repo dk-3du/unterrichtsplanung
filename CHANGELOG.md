@@ -16,6 +16,29 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.0.5 (114)] - 2026-12-29
+
+Das Blatt „Materialien von 3ducation.org“ zeigt die Tags der Website. Dazu behebt diese Fassung vier Fehler: am Zähler
+dieses Blatts, beim Beenden, beim Öffnen einer Datei und beim Einfügen von Vorhaben. Die Daten bleiben in Fassung 2.
+
+### Added
+
+- **Materialien von 3ducation.org:** Unter dem Suchfeld stehen die Tags der Website, mit Zeichen und Zahl der Inhalte. Das
+  Blatt beginnt wie die Website mit „Im Fokus“, „Alle“ zeigt sämtliche Materialien. Die Suche geht weiter über alle
+  Bereiche.
+
+### Fixed
+
+- **Zähler der Materialien:** Ein hinterlegtes Material, das die Website in zwei Bereichen führt, zählt einmal. Bis 3.0.4
+  stand unter der Liste dann „2 Materialien hinterlegt.“
+- **Beenden:** Wird das Beenden bei offenem Blatt „Verschlüsselung“ abgebrochen, geht die Sicherungskopie später nicht
+  mehr von selbst an.
+- **Datei öffnen:** Gibt es noch keine Planung und steht ein Blatt wie die „Kurzanleitung“ offen, lehnt die App die Datei
+  ab und sagt es danach. Bis 3.0.4 lud sie die Datei hinter dem Blatt, und eine Warnung zu fehlenden Vorhaben konnte
+  ungelesen verschwinden.
+- **Einfügen:** Die App fügt nichts ein, wenn die Planung danach mehr als 20 000 Vorhaben hätte, und meldet es. Bis 3.0.4
+  fügte sie ein. Beim nächsten Start fehlten die überzähligen Vorhaben, mit einer Meldung.
+
 ## [3.0.4 (113)] - 2026-12-28
 
 Diese Fassung behebt zwei seltene Fehler, einen nach der Übernahme von Vorhaben in eine neue Planung und einen beim
