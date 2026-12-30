@@ -16,6 +16,40 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.1.0 (115)] - 2026-12-30
+
+Das Raster und der Sitzplan lassen sich ohne Maus bedienen, und VoiceOver erreicht Handlungen, die bisher nur der Mauszeiger
+zeigte. Dazu behebt diese Fassung Fehler bei der Tastatur im Raster, beim Angebot der Tour und beim Stand einer Maßnahme.
+Die Daten bleiben in Fassung 2.
+
+### Added
+
+- **Raster mit der Tastatur:** Die Pfeiltasten wechseln die Zelle, ⏎ legt dort ein Vorhaben an, ⇥ führt zum nächsten
+  Vorhaben. ⌃⏎ öffnet auch das Menü einer Zelle.
+- **Kachelmenü:** Ein Vorhaben lässt sich per Rechtsklick als durchgeführt kennzeichnen.
+- **VoiceOver:** Haken und Dateien einer Kachel, der Stift am Klassenkopf, das Schirmsymbol einer Woche und die Tische im
+  Sitzplan sind erreichbar.
+- **Sitzplan:** ⌃⏎ öffnet das Menü des angewählten Tisches, auch für „Bindung lösen“.
+
+### Changed
+
+- **Materialien von 3ducation.org:** Die Suche beginnt wie auf der Website ab dem zweiten Zeichen und beachtet nur
+  Titel, Beschreibung, Fach und Schlagworte, nicht mehr die Lizenz.
+- **Titel im Raster:** Ein Klick auf eine leere Zelle übernimmt den getippten Titel, wie schon bisher ein Klick auf ein
+  anderes Vorhaben.
+
+### Fixed
+
+- **⏎ nach einem Klick auf eine leere Zelle:** ⏎ legt dort ein Vorhaben an. Bis 3.0.5 öffnete es das zuvor gewählte.
+- **Tastatur nach ⌘+ und ⌘−:** Pfeiltasten und ⏎ wirken danach weiter. Bis 3.0.5 brauchte es erst einen Klick.
+- **⏎ nach dem Umordnen:** ⏎ und ⌥⏎ gelten dem hervorgehobenen Vorhaben, auch nach ⌥⌘↑ und ⌥⌘↓. Bis 3.0.5 öffnete ⏎
+  danach ein anderes Vorhaben der Zelle.
+- **Tastatur nach dem Entfernen eines Vorhabens:** Pfeiltasten und ⏎ gelten danach der Zelle, in der es lag. Bis 3.0.5
+  blieb ⏎ ohne Wirkung oder öffnete ein anderes Vorhaben.
+- **Tour:** Endet die App, bevor das Angebot der Tour zu sehen war, kommt es beim nächsten Start. Bis 3.0.5 galt es als
+  gezeigt.
+- **Stand einer Maßnahme:** Das Menü geht auch mit der Leertaste an der richtigen Stelle auf.
+
 ## [3.0.5 (114)] - 2026-12-29
 
 Das Blatt „Materialien von 3ducation.org“ zeigt die Tags der Website. Dazu behebt diese Fassung vier Fehler: am Zähler

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- SPDX-FileCopyrightText: 2026 Dominik Kluge -->
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="grund" x1="80" y1="80" x2="944" y2="944" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A542A5"/>
+      <stop offset="0.447" stop-color="#6C45B8"/>
+      <stop offset="1" stop-color="#283678"/>
+    </linearGradient>
+    <radialGradient id="tiefe" cx="799" cy="803" r="521" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0C163C" stop-opacity="0.609"/>
+      <stop offset="1" stop-color="#0C163C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="licht" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(429 201) scale(719 477)">
+      <stop stop-color="#ECBEF0" stop-opacity="0.135"/>
+      <stop offset="0.747" stop-color="#ECBEF0" stop-opacity="0.135"/>
+      <stop offset="1" stop-color="#ECBEF0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="schein" cx="778" cy="779" r="195" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FAC64C" stop-opacity="0.340"/>
+      <stop offset="0.55" stop-color="#FAC64C" stop-opacity="0.166"/>
+      <stop offset="1" stop-color="#FAC64C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#grund)"/>
+  <rect width="1024" height="1024" fill="url(#tiefe)"/>
+  <rect width="1024" height="1024" fill="url(#licht)"/>
+  <circle cx="778" cy="779" r="195" fill="url(#schein)"/>
+</svg>
