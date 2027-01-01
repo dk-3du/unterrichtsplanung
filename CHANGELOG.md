@@ -16,6 +16,24 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.1.2 (117)] - 2027-01-01
+
+Mit dieser Fassung lässt sich der Sitzplan-Editor mit VoiceOver besser bedienen. An der Bedienung der Web App ändert
+sich nichts. Die Daten bleiben in Fassung 2.
+
+### Changed
+
+- **VoiceOver im Sitzplan:** Die App meldet VoiceOver nach `⇥` den ausgewählten Tisch, nach den Pfeiltasten seine neue
+  Lage und nach `⌫`, `⌘Z` und `⇧⌘Z` den Schritt. Bis 3.1.1 meldete sie nichts davon.
+- **Lage eines Tischs:** VoiceOver nennt Reihe und Platz, zum Beispiel „Reihe 1, Platz 3“. Bis 3.1.1 hieß es „Lage
+  168, 336“.
+- **Bedienung der Fläche:** Das `ⓘ` im Sitzplan-Editor nennt jetzt auch `⇥` und `⌃⇥`.
+
+### Fixed
+
+- **Platz auf dem Bildschirm:** Die App nennt VoiceOver den Platz eines Tischs auch dann richtig, wenn das Fenster
+  inzwischen verschoben wurde.
+
 ## [3.1.1 (116)] - 2027-01-01
 
 Diese Fassung behebt zwei kleine Fehler und ändert den Prüfstand. An der Bedienung der Web App ändert sich nichts. Die
