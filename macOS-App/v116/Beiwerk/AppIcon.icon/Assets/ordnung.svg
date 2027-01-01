@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <!-- SPDX-FileCopyrightText: 2026 Dominik Kluge -->
+  <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+  <defs>
+    <linearGradient id="flaeche_o1" x1="542.6" y1="503.8" x2="613.2" y2="652.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D6E0F6"/>
+    </linearGradient>
+    <linearGradient id="rand_o1" x1="495.8" y1="495.8" x2="660.0" y2="660.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#F1F5FD"/>
+      <stop offset="0.7" stop-color="#DCE4F6"/>
+    </linearGradient>
+    <linearGradient id="band_o1" x1="495.8" y1="495.8" x2="660.0" y2="660.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.36" stop-color="#FDFDFE"/>
+      <stop offset="0.66" stop-color="#C0CEF1"/>
+    </linearGradient>
+    <linearGradient id="flaeche_o2" x1="746.9" y1="501.8" x2="808.5" y2="654.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8DFF0"/>
+    </linearGradient>
+    <linearGradient id="rand_o2" x1="695.6" y1="495.8" x2="859.8" y2="660.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#F1F5FD"/>
+      <stop offset="0.7" stop-color="#DCE4F6"/>
+    </linearGradient>
+    <linearGradient id="band_o2" x1="695.6" y1="495.8" x2="859.8" y2="660.0" gradientUnits="userSpaceOnUse">
+      <stop offset="0.36" stop-color="#FDFDFE"/>
+      <stop offset="0.66" stop-color="#C0CEF1"/>
+    </linearGradient>
+    <linearGradient id="flaeche_o3" x1="534.3" y1="708.1" x2="621.3" y2="847.3" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D8DEEE"/>
+    </linearGradient>
+    <linearGradient id="rand_o3" x1="495.7" y1="695.6" x2="659.9" y2="859.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0.3" stop-color="#F1F5FD"/>
+      <stop offset="0.7" stop-color="#DCE4F6"/>
+    </linearGradient>
+    <linearGradient id="band_o3" x1="495.7" y1="695.6" x2="659.9" y2="859.8" gradientUnits="userSpaceOnUse">
+      <stop offset="0.36" stop-color="#FDFDFE"/>
+      <stop offset="0.66" stop-color="#C0CEF1"/>
+    </linearGradient>
+  </defs>
+  <rect x="495.8" y="495.8" width="164.2" height="164.2" rx="40.6" fill="url(#rand_o1)"/>
+  <rect x="498.0" y="498.0" width="159.8" height="159.8" rx="38.4" fill="url(#band_o1)"/>
+  <rect x="502.2" y="502.2" width="151.4" height="151.4" rx="34.2" fill="url(#flaeche_o1)"/>
+  <rect x="695.6" y="495.8" width="164.2" height="164.2" rx="40.6" fill="url(#rand_o2)"/>
+  <rect x="697.8" y="498.0" width="159.8" height="159.8" rx="38.4" fill="url(#band_o2)"/>
+  <rect x="702.0" y="502.2" width="151.4" height="151.4" rx="34.2" fill="url(#flaeche_o2)"/>
+  <rect x="495.7" y="695.6" width="164.2" height="164.2" rx="40.6" fill="url(#rand_o3)"/>
+  <rect x="497.9" y="697.8" width="159.8" height="159.8" rx="38.4" fill="url(#band_o3)"/>
+  <rect x="502.1" y="702.0" width="151.4" height="151.4" rx="34.2" fill="url(#flaeche_o3)"/>
+</svg>

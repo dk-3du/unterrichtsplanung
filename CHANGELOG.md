@@ -16,6 +16,20 @@ ausschließlich intern entwickelt; sie sind in diesem öffentlichen Changelog
 deshalb nicht dokumentiert. Es beginnt mit der ersten Fassung, die unter der
 GNU GPL (macOS-App) und der GNU AGPL (Web App) freigegeben ist.
 
+## [3.1.1 (116)] - 2027-01-01
+
+Diese Fassung behebt zwei kleine Fehler und ändert den Prüfstand. An der Bedienung der Web App ändert sich nichts. Die
+Daten bleiben in Fassung 2.
+
+### Fixed
+
+- **Hinweis auf ein Update:** Trifft er ein, während das Blatt eines Vorhabens offen ist, erscheint er nach dem
+  Schließen. Bis 3.1.0 kam er erst nach einem anderen Blatt oder mit einer späteren Prüfung.
+- **„Löschen“ im Sitzplan:** „Löschen“ im Menü „Bearbeiten“ entfernt die ausgewählten Tische. Bis 3.1.0 blieb der
+  Menüpunkt dort ohne Wirkung.
+- **Prüfstand:** Die Probe schließt das Blatt „Lernende“ beim Aufräumen mit ⌘Z und ⎋, statt in der Rückfrage auf
+  „Verwerfen“ zu klicken. Dieser Klick brachte sie gelegentlich zum Absturz.
+
 ## [3.1.0 (115)] - 2026-12-30
 
 Das Raster und der Sitzplan lassen sich ohne Maus bedienen, und VoiceOver erreicht Handlungen, die bisher nur der Mauszeiger
